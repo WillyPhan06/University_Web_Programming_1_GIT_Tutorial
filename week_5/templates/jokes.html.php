@@ -1,0 +1,18 @@
+<?php foreach ($jokes as $joke): ?>
+    <blockquote>
+        <?php if (!empty($joke['jokeimage'])): ?>
+            <div class="joke-image">
+                <img src="images/<?=htmlspecialchars($joke['jokeimage'], ENT_QUOTES, 'UTF-8')?>" alt="Joke image" style="max-width:200px; display:block; margin-bottom:0.5em;">
+            </div>
+        <?php endif; ?>
+
+        <?=htmlspecialchars($joke['joketext'], ENT_QUOTES, 'UTF-8')?><br>
+
+        <small>Posted on: <?=htmlspecialchars($joke['jokedate'], ENT_QUOTES, 'UTF-8')?></small>
+
+    <form action="deletejoke.php" method="post" style="margin-top:0.5em;">
+        <input type="hidden" name="id" value="<?=$joke['id']?>">
+        <input type="submit" value="Delete">
+    </form>
+    </blockquote>
+<?php endforeach; ?>
